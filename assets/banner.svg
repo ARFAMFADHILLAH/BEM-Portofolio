@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2145"/>
+      <stop offset="50%" stop-color="#122d5e"/>
+      <stop offset="100%" stop-color="#07142d"/>
+    </linearGradient>
+
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffc528"/>
+      <stop offset="100%" stop-color="#ff9f1c"/>
+    </linearGradient>
+
+    <linearGradient id="blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b4eff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#2b4eff" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Grid pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" fill="url(#bg-grad)"/>
+  <rect width="1200" height="360" fill="url(#grid)"/>
+
+  <!-- Decorative geometric waves / lines -->
+  <g opacity="0.3">
+    <path d="M-100 180 Q 300 80, 600 220 T 1300 150" fill="none" stroke="#2b4eff" stroke-width="3">
+      <animate attributeName="d" values="
+        M-100 180 Q 300 80, 600 220 T 1300 150;
+        M-100 160 Q 300 120, 600 180 T 1300 190;
+        M-100 180 Q 300 80, 600 220 T 1300 150"
+        dur="10s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-100 240 Q 400 140, 700 280 T 1300 210" fill="none" stroke="url(#accent-grad)" stroke-width="2" opacity="0.5">
+      <animate attributeName="d" values="
+        M-100 240 Q 400 140, 700 280 T 1300 210;
+        M-100 220 Q 400 180, 700 240 T 1300 230;
+        M-100 240 Q 400 140, 700 280 T 1300 210"
+        dur="12s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Floating Glowing Orbs -->
+  <circle cx="200" cy="80" r="4" fill="#ffc528" filter="url(#glow)">
+    <animate attributeName="cy" values="80;70;80" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1050" cy="120" r="6" fill="#2b4eff" filter="url(#glow)">
+    <animate attributeName="cy" values="120;130;120" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0.2;0.7" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="950" cy="280" r="3" fill="#ffc528" filter="url(#glow)">
+    <animate attributeName="cy" values="280;270;280" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left: Shield / Logo Emblem representation -->
+  <g transform="translate(140, 180)">
+    <!-- Outer ring rotating -->
+    <circle cx="0" cy="0" r="75" fill="none" stroke="url(#accent-grad)" stroke-width="2" stroke-dasharray="10 10" opacity="0.5">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="25s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="62" fill="#0d2145" stroke="#2b4eff" stroke-width="2"/>
+    <!-- Hexagon core -->
+    <polygon points="0,-42 36.4,-21 36.4,21 0,42 -36.4,21 -36.4,-21" fill="none" stroke="url(#accent-grad)" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="28" fill="#ffffff" letter-spacing="3">BEM</text>
+    <text x="0" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#ffc528" letter-spacing="3">UNARA</text>
+  </g>
+
+  <!-- Right: Typography / Branding -->
+  <g transform="translate(260, 0)">
+    <!-- Badge -->
+    <rect x="0" y="72" width="180" height="26" rx="4" fill="#2b4eff" opacity="0.3"/>
+    <rect x="0" y="72" width="180" height="26" rx="4" fill="none" stroke="#2b4eff" stroke-width="1"/>
+    <text x="90" y="89" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#ffc528" letter-spacing="2">⚡ PERIODE 2026/2027</text>
+
+    <!-- Main Title -->
+    <text x="0" y="145" font-family="Georgia, serif" font-weight="bold" font-size="46" fill="#ffffff" letter-spacing="-0.5">
+      BEM UNARA
+    </text>
+    <text x="255" y="145" font-family="Georgia, serif" font-style="italic" font-weight="normal" font-size="46" fill="#ffc528">
+      Portofolio
+    </text>
+
+    <!-- Subtitle / Tagline -->
+    <text x="0" y="185" font-family="system-ui, sans-serif" font-weight="400" font-size="16" fill="rgba(255,255,255,0.75)" letter-spacing="0.5">
+      Suara Mahasiswa, Gerakan Nusantara. Portal resmi kegiatan, aspirasi &amp; kabinet.
+    </text>
+
+    <!-- Tech Stack Pills -->
+    <g transform="translate(0, 220)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="90" height="28" rx="14" fill="#1c3ed6" opacity="0.8"/>
+      <text x="45" y="18" text-anchor="middle" font-family="monospace" font-weight="600" font-size="11" fill="#ffffff">Next.js 16</text>
+
+      <!-- Pill 2 -->
+      <rect x="100" y="0" width="95" height="28" rx="14" fill="#1c3ed6" opacity="0.8"/>
+      <text x="147" y="18" text-anchor="middle" font-family="monospace" font-weight="600" font-size="11" fill="#ffffff">TypeScript</text>
+
+      <!-- Pill 3 -->
+      <rect x="205" y="0" width="85" height="28" rx="14" fill="#1c3ed6" opacity="0.8"/>
+      <text x="247" y="18" text-anchor="middle" font-family="monospace" font-weight="600" font-size="11" fill="#ffffff">Turso DB</text>
+
+      <!-- Pill 4 -->
+      <rect x="300" y="0" width="90" height="28" rx="14" fill="#ffc528" opacity="0.9"/>
+      <text x="345" y="18" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#0d2145">Zero Trust</text>
+    </g>
+  </g>
+
+  <!-- Bottom decorative bar -->
+  <line x1="60" y1="330" x2="1140" y2="330" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <circle cx="60" cy="330" r="3" fill="#ffc528"/>
+  <circle cx="1140" cy="330" r="3" fill="#2b4eff"/>
+</svg>

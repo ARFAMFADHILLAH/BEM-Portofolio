@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="grad-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2145"/>
+      <stop offset="100%" stop-color="#1a3a6e"/>
+    </linearGradient>
+    <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffc528"/>
+      <stop offset="100%" stop-color="#ff9f1c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle with pulse -->
+  <circle cx="60" cy="60" r="56" fill="url(#grad-bg)" filter="url(#glow)">
+    <animate attributeName="r" values="56;58;56" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Outer ring rotation -->
+  <g transform="translate(60 60)">
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="url(#grad-accent)" stroke-width="2" stroke-dasharray="12 8" opacity="0.6"/>
+  </g>
+
+  <!-- Inner ring counter-rotation -->
+  <g transform="translate(60 60)">
+    <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="15s" repeatCount="indefinite"/>
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#2b4eff" stroke-width="1.5" stroke-dasharray="8 12" opacity="0.4"/>
+  </g>
+
+  <!-- Core hexagon pulse -->
+  <g transform="translate(60 60)">
+    <polygon points="0,-32 27.7,-16 27.7,16 0,32 -27.7,16 -27.7,-16"
+             fill="none" stroke="url(#grad-accent)" stroke-width="3" stroke-linejoin="round">
+      <animate attributeName="stroke-width" values="3;4;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="points" values="
+        0,-32 27.7,-16 27.7,16 0,32 -27.7,16 -27.7,-16;
+        0,-35 30.3,-17.5 30.3,17.5 0,35 -30.3,17.5 -30.3,-17.5;
+        0,-32 27.7,-16 27.7,16 0,32 -27.7,16 -27.7,-16"
+        dur="2s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+
+  <!-- BEM text -->
+  <text x="60" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#fff" letter-spacing="4">
+    BEM
+  </text>
+
+  <!-- UNARA text -->
+  <text x="60" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="500" font-size="9" fill="#ffc528" letter-spacing="2">
+    UNARA
+  </text>
+
+  <!-- Small dots orbit -->
+  <g transform="translate(60 60)">
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+    <circle cx="48" cy="0" r="3" fill="#ffc528" opacity="0.9">
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-48" cy="0" r="2.5" fill="#2b4eff" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
