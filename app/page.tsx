@@ -7,6 +7,7 @@ import { ProgramKerja } from "@/components/ProgramKerja"
 import { Departemen } from "@/components/Departemen"
 import { Berita } from "@/components/Berita"
 import { KontakFooter } from "@/components/KontakFooter"
+import { FadeIn } from "@/components/SmoothScroll"
 
 export default function Home() {
   return (
@@ -14,12 +15,24 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <VisiMisi />
-        <KalenderKegiatan />
-        <Pengurus />
-        <ProgramKerja />
-        <Departemen />
-        <Berita />
+        <FadeIn>
+          <VisiMisi />
+        </FadeIn>
+        <FadeIn>
+          <KalenderKegiatan />
+        </FadeIn>
+        <FadeIn>
+          <Pengurus />
+        </FadeIn>
+        <FadeIn>
+          <ProgramKerja />
+        </FadeIn>
+        <FadeIn>
+          <Departemen />
+        </FadeIn>
+        <FadeIn>
+          <Berita />
+        </FadeIn>
       </main>
       <KontakFooter />
     </>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
+import { SmoothScrollProvider } from "@/components/SmoothScroll"
+import { Toaster } from "sonner"
 import "./globals.css"
 
 const fraunces = localFont({
@@ -55,7 +57,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${fraunces.variable} ${archivo.variable} ${plexMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SmoothScrollProvider>
+          {children}
+          <Toaster position="top-right" richColors theme="light" />
+        </SmoothScrollProvider>
+      </body>
     </html>
   )
 }
