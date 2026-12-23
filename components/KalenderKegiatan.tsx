@@ -34,6 +34,7 @@ export default function KalenderKegiatan() {
   const [selectedJenis, setSelectedJenis] = useState<string>('all')
   const [selectedPeriode, setSelectedPeriode] = useState<string>('26/27')
   const [date, setDate] = useState<Value>(new Date())
+  const [searchQuery, setSearchQuery] = useState<string>('')
   const [loading, setLoading] = useState(true)
 
   const fetchData = useCallback(async () => {
@@ -55,6 +56,14 @@ export default function KalenderKegiatan() {
     if (selectedOrmawa !== 'all' && item.ormawa_id !== selectedOrmawa) return false
     if (selectedJenis !== 'all' && item.jenis !== selectedJenis) return false
     if (selectedPeriode !== 'all' && item.periode !== selectedPeriode) return false
+    if (searchQuery.trim() !== '') {
+      const q = searchQuery.toLowerCase()
+      const matchJudul = item.judul?.toLowerCase().includes(q)
+      const matchDesk = item.deskripsi?.toLowerCase().includes(q)
+      const matchLokasi = item.lokasi?.toLowerCase().includes(q)
+      const matchOrmawa = item.ormawa?.nama?.toLowerCase().includes(q)
+      if (!matchJudul && !matchDesk && !matchLokasi && !matchOrmawa) return false
+    }
     return true
   })
 
@@ -76,6 +85,19 @@ export default function KalenderKegiatan() {
         </div>
 
         <div className="flex flex-wrap items-end gap-4">
+          <div className="flex-1 min-w-[280px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
+            <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
+              Cari Kegiatan
+            </label>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Judul, deskripsi, lokasi, ormawa..."
+              className="w-full h-11 bg-[#1c3ed6] border border-white/25 text-white text-sm font-mono px-4 rounded-[var(--radius)] focus:outline-none focus:ring-2 focus:ring-white/50 transition placeholder:text-white/40"
+            />
+          </div>
+
           <div className="flex-1 min-w-[190px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
             <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
               Periode
