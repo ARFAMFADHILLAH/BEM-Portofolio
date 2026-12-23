@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="BEM UNARA Portofolio Banner" width="100%">
-</p>
-
-<p align="center">
   <img src="public/logo/logobem.png" alt="BEM UNARA Logo" width="140" height="140">
 </p>
 
