@@ -91,7 +91,7 @@ export function Pengurus() {
             <div className="peng-lead-info">
               <p className="peng-role">{p.jabatan}</p>
               <h3 className="peng-name">{p.nama}</h3>
-              <p className="peng-prodi">Program Studi {p.prodi}</p>
+              <p className="peng-prodi">{p.prodi}</p>
             </div>
           </article>
         ))}
