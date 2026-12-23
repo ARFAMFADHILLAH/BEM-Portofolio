@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" alt="BEM UNARA Logo" width="140" height="140">
+  <img src="public/logo/logobem.png" alt="BEM UNARA Logo" width="140" height="140">
 </p>
 
 <h1 align="center">BEM UNARA — Portofolio</h1>
@@ -30,7 +30,7 @@
 ## ✨ Preview
 
 <p align="center">
-  <img src="assets/logo.svg" alt="Animated Logo" width="140" height="140">
+  <img src="public/logo/logobem.png" alt="BEM UNARA Logo" width="140" height="140">
 </p>
 
 **BEM UNARA Portofolio** adalah *company profile* statis untuk Badan Eksekutif Mahasiswa Universitas Nusantara periode 2026/2027.  
@@ -287,7 +287,7 @@ Copyright (c) 2026 Arfa Muhammad Fadhillah
 ---
 
 <p align="center">
-  <img src="assets/logo.svg" alt="BEM UNARA" width="80" height="80">
+  <img src="public/logo/logobem.png" alt="BEM UNARA" width="80" height="80">
 </p>
 
 <p align="center">
