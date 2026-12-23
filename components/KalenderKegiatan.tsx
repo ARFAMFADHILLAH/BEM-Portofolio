@@ -84,8 +84,8 @@ export default function KalenderKegiatan() {
           <span className="h-px flex-1 bg-[var(--line)]"></span>
         </div>
 
-        <div className="flex flex-wrap items-end gap-4">
-          <div className="flex-1 min-w-[280px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <div className="w-full sm:flex-1 min-w-0 bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
             <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
               Cari Kegiatan
             </label>
@@ -98,7 +98,7 @@ export default function KalenderKegiatan() {
             />
           </div>
 
-          <div className="flex-1 min-w-[190px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
+          <div className="w-full sm:flex-1 min-w-0 bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
             <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
               Periode
             </label>
@@ -112,7 +112,7 @@ export default function KalenderKegiatan() {
             </select>
           </div>
 
-          <div className="flex-1 min-w-[230px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
+          <div className="w-full sm:flex-1 min-w-0 bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
             <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
               Ormawa
             </label>
@@ -128,7 +128,7 @@ export default function KalenderKegiatan() {
             </select>
           </div>
 
-          <div className="flex-1 min-w-[200px] bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
+          <div className="w-full sm:flex-1 min-w-0 bg-[var(--blue)] rounded-[var(--radius)] p-4 shadow-sm">
             <label className="block mb-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-white/80 font-bold">
               Jenis Kegiatan
             </label>
@@ -150,9 +150,9 @@ export default function KalenderKegiatan() {
           Memuat kalender kegiatan...
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
           {/* Calendar */}
-          <div className="lg:col-span-2 bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-4 md:p-6">
+          <div className="lg:col-span-2 bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-4">
             <div className="custom-calendar-wrapper">
               <Calendar
                 onChange={setDate}
@@ -197,21 +197,21 @@ export default function KalenderKegiatan() {
                 }}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-[var(--line)]">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-mono font-semibold text-amber-800">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--yellow)]"></span>Proker
+            <div className="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-[var(--line)] text-[10px] sm:text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-mono font-semibold text-amber-800">
+                <span className="w-2 h-2 rounded-full bg-[var(--yellow)]"></span>Proker
               </span>
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-mono font-semibold text-blue-800">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--blue)]"></span>Non-Proker
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 font-mono font-semibold text-blue-800">
+                <span className="w-2 h-2 rounded-full bg-[var(--blue)]"></span>Non-Proker
               </span>
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-mono font-semibold text-amber-800">
-                <span className="w-3 h-3 rounded-[3px] border-2 border-[var(--yellow)] bg-white"></span>Hari Ini
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-mono font-semibold text-amber-800">
+                <span className="w-2.5 h-2.5 rounded-[2px] border border-[var(--yellow)] bg-white"></span>Hari Ini
               </span>
             </div>
           </div>
 
           {/* Agenda Panel */}
-          <div className="bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-5 md:p-6 flex flex-col">
+          <div className="bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-4 md:p-6 flex flex-col">
             <div className="pb-5 mb-5 border-b-2 border-[var(--line)]">
               <span className="block text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--muted)] font-semibold mb-2">Agenda Tanggal</span>
               <h3 className="font-serif font-bold text-xl md:text-2xl text-[var(--ink)] leading-snug">
@@ -412,6 +412,9 @@ export default function KalenderKegiatan() {
             font-size: 0.7rem;
             padding: 5px 1px 2px;
             border-radius: 2px;
+          }
+          .custom-calendar-wrapper .react-calendar__tile-content {
+            flex-wrap: wrap;
           }
         }
       `}</style>

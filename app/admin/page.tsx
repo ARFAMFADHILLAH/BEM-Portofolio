@@ -371,36 +371,36 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <div className="flex gap-3 mb-6 flex-wrap">
+        <div className="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
           <button
             onClick={() => setActiveTab('kegiatan')}
-            className={`px-5 py-2.5 rounded-[var(--radius)] font-mono text-xs font-bold uppercase tracking-[0.12em] transition cursor-pointer ${
+            className={`px-4 py-2 rounded-[var(--radius)] font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'kegiatan'
                 ? 'bg-[var(--blue)] text-white shadow-sm'
                 : 'bg-[var(--paper-2)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--line)]/50'
             }`}
           >
-            Kelola Kegiatan ({kegiatanList.length})
+            Kegiatan ({kegiatanList.length})
           </button>
           <button
             onClick={() => setActiveTab('ormawa')}
-            className={`px-5 py-2.5 rounded-[var(--radius)] font-mono text-xs font-bold uppercase tracking-[0.12em] transition cursor-pointer ${
+            className={`px-4 py-2 rounded-[var(--radius)] font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'ormawa'
                 ? 'bg-[var(--blue)] text-white shadow-sm'
                 : 'bg-[var(--paper-2)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--line)]/50'
             }`}
           >
-            Kelola Ormawa ({ormawaList.length})
+            Ormawa ({ormawaList.length})
           </button>
           <button
             onClick={() => setActiveTab('berita')}
-            className={`px-5 py-2.5 rounded-[var(--radius)] font-mono text-xs font-bold uppercase tracking-[0.12em] transition cursor-pointer ${
+            className={`px-4 py-2 rounded-[var(--radius)] font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'berita'
                 ? 'bg-[var(--blue)] text-white shadow-sm'
                 : 'bg-[var(--paper-2)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--line)]/50'
             }`}
           >
-            Catatan Terbaru ({beritaList.length})
+            Catatan ({beritaList.length})
           </button>
         </div>
 
@@ -429,7 +429,7 @@ export default function AdminPage() {
                   <select
                     value={String(formKegiatan.ormawa_id ?? '')}
                     onChange={(e) => setFormKegiatan({ ...formKegiatan, ormawa_id: e.target.value })}
-                    className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                    className="w-full h-11 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
                     required
                   >
                     <option value="">-- Pilih Ormawa --</option>
@@ -449,13 +449,13 @@ export default function AdminPage() {
                     required
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Jenis</label>
                     <select
                       value={String(formKegiatan.jenis ?? 'proker')}
                       onChange={(e) => setFormKegiatan({ ...formKegiatan, jenis: e.target.value as 'proker' | 'non-proker' })}
-                      className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                      className="w-full h-11 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
                     >
                       <option value="proker">Proker</option>
                       <option value="non-proker">Non-Proker</option>
@@ -466,7 +466,7 @@ export default function AdminPage() {
                     <select
                       value={String(formKegiatan.status ?? 'rencana')}
                       onChange={(e) => setFormKegiatan({ ...formKegiatan, status: e.target.value as any })}
-                      className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                      className="w-full h-11 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
                     >
                       <option value="rencana">Rencana</option>
                       <option value="berlangsung">Berlangsung</option>
@@ -474,14 +474,14 @@ export default function AdminPage() {
                     </select>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Mulai</label>
                     <input
                       type="date"
                       value={String(formKegiatan.tanggal_mulai ?? '')}
                       onChange={(e) => setFormKegiatan({ ...formKegiatan, tanggal_mulai: e.target.value })}
-                      className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                      className="w-full h-11 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
                       required
                     />
                   </div>
@@ -491,7 +491,7 @@ export default function AdminPage() {
                       type="date"
                       value={String(formKegiatan.tanggal_selesai ?? '')}
                       onChange={(e) => setFormKegiatan({ ...formKegiatan, tanggal_selesai: e.target.value })}
-                      className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                      className="w-full h-11 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -531,9 +531,9 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
                   {kegiatanList.map(k => (
-                    <div key={k.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex items-start justify-between gap-4">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <div key={k.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
                           <span className="text-[10px] font-mono px-2 py-0.5 bg-[var(--line)]/50 rounded uppercase">{k.ormawa?.nama || 'Ormawa'}</span>
                           <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-semibold ${k.jenis === 'proker' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}`}>{k.jenis}</span>
                           <span className="text-[10px] font-mono text-[var(--muted)]">📅 {k.tanggal_mulai?.slice(0, 10)}</span>
@@ -544,10 +544,10 @@ export default function AdminPage() {
                             k.status === 'berlangsung' ? 'bg-amber-100 text-amber-800' : 'bg-neutral-100 text-neutral-700'
                           }`}>{k.status}</span>
                         </div>
-                        <h3 className="font-serif font-bold text-base text-[var(--ink)]">{k.judul}</h3>
+                        <h3 className="font-serif font-bold text-base text-[var(--ink)] truncate">{k.judul}</h3>
                         {k.deskripsi && <p className="text-xs text-[var(--muted)] mt-1 line-clamp-1">{k.deskripsi}</p>}
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
                         <button
                           onClick={() => startEditKegiatan(k)}
                           className="px-3 py-1.5 bg-[var(--blue)]/10 text-[var(--blue)] hover:bg-[var(--blue)] hover:text-white rounded text-[10px] font-mono font-semibold transition cursor-pointer"
@@ -628,21 +628,21 @@ export default function AdminPage() {
               <h2 className="font-serif font-bold text-lg mb-4">Daftar Ormawa</h2>
               <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
                 {ormawaList.map(o => (
-                  <div key={o.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
+                  <div key={o.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+                    <div className="flex items-center gap-3 min-w-0">
                       {o.logo ? (
-                        <img src={o.logo} alt="" className="w-10 h-10 rounded-full object-cover border border-[var(--line)]" />
+                        <img src={o.logo} alt="" className="w-10 h-10 rounded-full object-cover border border-[var(--line)] shrink-0" />
                       ) : (
-                        <div className="w-10 h-10 rounded-full bg-[var(--blue)] text-white flex items-center justify-center font-mono text-xs font-bold">
+                        <div className="w-10 h-10 rounded-full bg-[var(--blue)] text-white flex items-center justify-center font-mono text-xs font-bold shrink-0">
                           {o.nama.substring(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <div>
-                        <h3 className="font-serif font-bold text-base text-[var(--ink)]">{o.nama}</h3>
-                        <p className="text-xs font-mono text-[var(--muted)]">Slug: {o.slug}</p>
+                      <div className="min-w-0">
+                        <h3 className="font-serif font-bold text-base text-[var(--ink)] truncate">{o.nama}</h3>
+                        <p className="text-xs font-mono text-[var(--muted)] truncate">Slug: {o.slug}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                       <button
                         onClick={() => startEditOrmawa(o)}
                         className="px-3 py-1.5 bg-[var(--blue)]/10 text-[var(--blue)] hover:bg-[var(--blue)] hover:text-white rounded text-[10px] font-mono font-semibold transition cursor-pointer"
@@ -748,16 +748,16 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
                   {beritaList.map(b => (
-                    <div key={b.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex items-start justify-between gap-4">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <div key={b.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
                           <span className="text-[10px] font-mono px-2 py-0.5 bg-[var(--blue)] text-white rounded uppercase font-bold">{b.kategori}</span>
                           <span className="text-[10px] font-mono text-[var(--muted)]">📅 {b.tanggal?.slice(0, 10)}</span>
                         </div>
-                        <h3 className="font-serif font-bold text-base text-[var(--ink)]">{b.judul}</h3>
+                        <h3 className="font-serif font-bold text-base text-[var(--ink)] truncate">{b.judul}</h3>
                         <p className="text-xs text-[var(--muted)] mt-1 line-clamp-2">{b.ringkasan}</p>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
                         <button
                           onClick={() => startEditBerita(b)}
                           className="px-3 py-1.5 bg-[var(--blue)]/10 text-[var(--blue)] hover:bg-[var(--blue)] hover:text-white rounded text-[10px] font-mono font-semibold transition cursor-pointer"
