@@ -23,20 +23,31 @@ type Kegiatan = {
   status: 'rencana' | 'berlangsung' | 'selesai'
   ormawa?: Ormawa
 }
+type Berita = {
+  id: string
+  kategori: string
+  judul: string
+  slug: string
+  tanggal: string
+  ringkasan: string
+  konten?: string | null
+}
 
 export default function AdminPage() {
   const [authed, setAuthed] = useState(false)
   const [password, setPassword] = useState('')
   const [ormawaList, setOrmawaList] = useState<Ormawa[]>([])
   const [kegiatanList, setKegiatanList] = useState<Kegiatan[]>([])
+  const [beritaList, setBeritaList] = useState<Berita[]>([])
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'kegiatan' | 'ormawa'>('kegiatan')
+  const [activeTab, setActiveTab] = useState<'kegiatan' | 'ormawa' | 'berita'>('kegiatan')
 
-  // Edit / Add modal states
+  // Edit states
   const [editingOrmawa, setEditingOrmawa] = useState<Ormawa | null>(null)
   const [editingKegiatan, setEditingKegiatan] = useState<Kegiatan | null>(null)
+  const [editingBerita, setEditingBerita] = useState<Berita | null>(null)
 
-  // Form state Kegiatan (Selalu string murni, tidak pernah undefined/null)
+  // Form state Kegiatan
   const [formKegiatan, setFormKegiatan] = useState({
     ormawa_id: '',
     judul: '',
@@ -50,11 +61,18 @@ export default function AdminPage() {
   })
 
   // Form state Ormawa
-  const [formOrmawa, setFormOrmawa] = useState({
-    nama: '',
-  })
+  const [formOrmawa, setFormOrmawa] = useState({ nama: '' })
   const [logoFile, setLogoFile] = useState<File | null>(null)
   const [logoPreview, setLogoPreview] = useState<string>('')
+
+  // Form state Berita
+  const [formBerita, setFormBerita] = useState({
+    kategori: '',
+    judul: '',
+    tanggal: '',
+    ringkasan: '',
+    konten: '',
+  })
 
   const fetchData = useCallback(async () => {
     setLoading(true)
@@ -71,9 +89,10 @@ export default function AdminPage() {
         LEFT JOIN ormawa ON kegiatan_ormawa.ormawa_id = ormawa.id
         ORDER BY tanggal_mulai ASC
       `)
+      const bRes = await tursoClient.execute('SELECT * FROM berita ORDER BY tanggal DESC')
 
       setOrmawaList((oRes.rows || []) as unknown as Ormawa[])
-      const mappedKegiatan = (kRes.rows || []).map((row: any) => ({
+      setKegiatanList((kRes.rows || []).map((row: any) => ({
         ...row,
         ormawa: row.ormawa_id_resolved ? {
           id: row.ormawa_id_resolved,
@@ -81,9 +100,8 @@ export default function AdminPage() {
           slug: row.ormawa_slug,
           logo: row.ormawa_logo,
         } : null
-      })) as unknown as Kegiatan[]
-
-      setKegiatanList(mappedKegiatan)
+      })) as unknown as Kegiatan[])
+      setBeritaList((bRes.rows || []) as unknown as Berita[])
     } catch (err) {
       console.error(err)
     }
@@ -124,7 +142,6 @@ export default function AdminPage() {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '')
-
       const logoUrl = logoPreview || editingOrmawa?.logo || null
 
       if (editingOrmawa) {
@@ -192,13 +209,42 @@ export default function AdminPage() {
     }
   }
 
+  const handleSaveBerita = async (e: React.FormEvent) => {
+    e.preventDefault()
+    try {
+      const slug = formBerita.judul
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '')
+
+      if (editingBerita) {
+        await tursoClient.execute({
+          sql: `UPDATE berita SET kategori = ?, judul = ?, slug = ?, tanggal = ?, ringkasan = ?, konten = ? WHERE id = ?`,
+          args: [formBerita.kategori, formBerita.judul, slug, formBerita.tanggal, formBerita.ringkasan, formBerita.konten || null, editingBerita.id]
+        })
+        toast.success('Catatan terbaru berhasil diubah!')
+      } else {
+        const id = 'berita_' + Math.random().toString(36).substring(2, 9)
+        const createdAt = new Date().toISOString()
+        await tursoClient.execute({
+          sql: `INSERT INTO berita (id, kategori, judul, slug, tanggal, ringkasan, konten, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          args: [id, formBerita.kategori, formBerita.judul, slug, formBerita.tanggal, formBerita.ringkasan, formBerita.konten || null, createdAt]
+        })
+        toast.success('Catatan terbaru berhasil ditambah!')
+      }
+
+      setFormBerita({ kategori: '', judul: '', tanggal: '', ringkasan: '', konten: '' })
+      setEditingBerita(null)
+      void fetchData()
+    } catch (err: any) {
+      toast.error('Gagal menyimpan berita: ' + err.message)
+    }
+  }
+
   const handleDeleteOrmawa = async (id: string) => {
     if (!confirm('Hapus ormawa ini?')) return
     try {
-      await tursoClient.execute({
-        sql: 'DELETE FROM ormawa WHERE id = ?',
-        args: [id]
-      })
+      await tursoClient.execute({ sql: 'DELETE FROM ormawa WHERE id = ?', args: [id] })
       toast.success('Ormawa berhasil dihapus!')
       void fetchData()
     } catch (err: any) {
@@ -209,11 +255,19 @@ export default function AdminPage() {
   const handleDeleteKegiatan = async (id: string) => {
     if (!confirm('Hapus kegiatan ini?')) return
     try {
-      await tursoClient.execute({
-        sql: 'DELETE FROM kegiatan_ormawa WHERE id = ?',
-        args: [id]
-      })
+      await tursoClient.execute({ sql: 'DELETE FROM kegiatan_ormawa WHERE id = ?', args: [id] })
       toast.success('Kegiatan berhasil dihapus!')
+      void fetchData()
+    } catch (err: any) {
+      toast.error('Gagal menghapus: ' + err.message)
+    }
+  }
+
+  const handleDeleteBerita = async (id: string) => {
+    if (!confirm('Hapus catatan ini?')) return
+    try {
+      await tursoClient.execute({ sql: 'DELETE FROM berita WHERE id = ?', args: [id] })
+      toast.success('Catatan berhasil dihapus!')
       void fetchData()
     } catch (err: any) {
       toast.error('Gagal menghapus: ' + err.message)
@@ -238,6 +292,17 @@ export default function AdminPage() {
       deskripsi: k.deskripsi || '',
       lokasi: k.lokasi || '',
       status: k.status || 'rencana',
+    })
+  }
+
+  const startEditBerita = (b: Berita) => {
+    setEditingBerita(b)
+    setFormBerita({
+      kategori: b.kategori || '',
+      judul: b.judul || '',
+      tanggal: b.tanggal ? String(b.tanggal).slice(0, 10) : '',
+      ringkasan: b.ringkasan || '',
+      konten: b.konten || '',
     })
   }
 
@@ -306,7 +371,7 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <div className="flex gap-3 mb-6">
+        <div className="flex gap-3 mb-6 flex-wrap">
           <button
             onClick={() => setActiveTab('kegiatan')}
             className={`px-5 py-2.5 rounded-[var(--radius)] font-mono text-xs font-bold uppercase tracking-[0.12em] transition cursor-pointer ${
@@ -327,13 +392,22 @@ export default function AdminPage() {
           >
             Kelola Ormawa ({ormawaList.length})
           </button>
+          <button
+            onClick={() => setActiveTab('berita')}
+            className={`px-5 py-2.5 rounded-[var(--radius)] font-mono text-xs font-bold uppercase tracking-[0.12em] transition cursor-pointer ${
+              activeTab === 'berita'
+                ? 'bg-[var(--blue)] text-white shadow-sm'
+                : 'bg-[var(--paper-2)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--line)]/50'
+            }`}
+          >
+            Catatan Terbaru ({beritaList.length})
+          </button>
         </div>
 
         {loading ? (
           <div className="text-center py-20 font-mono text-sm text-[var(--muted)]">Memuat data dari Turso...</div>
         ) : activeTab === 'kegiatan' ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Form Tambah/Edit Kegiatan */}
             <div className="bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-serif font-bold text-lg">{editingKegiatan ? 'Edit Kegiatan' : 'Tambah Kegiatan Baru'}</h2>
@@ -450,7 +524,6 @@ export default function AdminPage() {
               </form>
             </div>
 
-            {/* List Kegiatan */}
             <div className="lg:col-span-2 bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
               <h2 className="font-serif font-bold text-lg mb-4">Daftar Agenda Kegiatan</h2>
               {kegiatanList.length === 0 ? (
@@ -494,9 +567,8 @@ export default function AdminPage() {
               )}
             </div>
           </div>
-        ) : (
+        ) : activeTab === 'ormawa' ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Form Tambah/Edit Ormawa */}
             <div className="bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-serif font-bold text-lg">{editingOrmawa ? 'Edit Ormawa' : 'Tambah Ormawa Baru'}</h2>
@@ -552,7 +624,6 @@ export default function AdminPage() {
               </form>
             </div>
 
-            {/* List Ormawa */}
             <div className="lg:col-span-2 bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
               <h2 className="font-serif font-bold text-lg mb-4">Daftar Ormawa</h2>
               <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
@@ -588,6 +659,122 @@ export default function AdminPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="font-serif font-bold text-lg">{editingBerita ? 'Edit Catatan' : 'Tambah Catatan Baru'}</h2>
+                {editingBerita && (
+                  <button
+                    onClick={() => {
+                      setEditingBerita(null)
+                      setFormBerita({ kategori: '', judul: '', tanggal: '', ringkasan: '', konten: '' })
+                    }}
+                    className="text-[10px] font-mono text-rose-600 hover:underline"
+                  >
+                    Batal Edit
+                  </button>
+                )}
+              </div>
+              <form onSubmit={handleSaveBerita} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Kategori (Misal: ADVOKASI)</label>
+                  <input
+                    type="text"
+                    value={String(formBerita.kategori ?? '')}
+                    onChange={(e) => setFormBerita({ ...formBerita, kategori: e.target.value })}
+                    placeholder="Contoh: ADVOKASI"
+                    className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Judul Catatan</label>
+                  <input
+                    type="text"
+                    value={String(formBerita.judul ?? '')}
+                    onChange={(e) => setFormBerita({ ...formBerita, judul: e.target.value })}
+                    placeholder="Contoh: Kopi Darat Aspirasi..."
+                    className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Tanggal</label>
+                  <input
+                    type="date"
+                    value={String(formBerita.tanggal ?? '')}
+                    onChange={(e) => setFormBerita({ ...formBerita, tanggal: e.target.value })}
+                    className="w-full h-10 bg-[var(--paper)] border border-[var(--line)] px-3 rounded-[var(--radius)] text-xs font-mono"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Ringkasan</label>
+                  <textarea
+                    value={String(formBerita.ringkasan ?? '')}
+                    onChange={(e) => setFormBerita({ ...formBerita, ringkasan: e.target.value })}
+                    rows={3}
+                    placeholder="Ringkasan singkat catatan..."
+                    className="w-full bg-[var(--paper)] border border-[var(--line)] p-3 rounded-[var(--radius)] text-xs font-mono"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] font-bold mb-1.5">Konten Lengkap (Opsional)</label>
+                  <textarea
+                    value={String(formBerita.konten ?? '')}
+                    onChange={(e) => setFormBerita({ ...formBerita, konten: e.target.value })}
+                    rows={4}
+                    placeholder="Konten lengkap..."
+                    className="w-full bg-[var(--paper)] border border-[var(--line)] p-3 rounded-[var(--radius)] text-xs font-mono"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full h-11 bg-[var(--blue)] text-white font-mono font-bold text-xs uppercase tracking-[0.14em] rounded-[var(--radius)] hover:bg-[#152fae] transition cursor-pointer"
+                >
+                  {editingBerita ? 'Perbarui Catatan' : 'Simpan Catatan'}
+                </button>
+              </form>
+            </div>
+
+            <div className="lg:col-span-2 bg-[var(--paper-2)] border-2 border-[var(--line)] rounded-[var(--radius)] p-6">
+              <h2 className="font-serif font-bold text-lg mb-4">Daftar Catatan Terbaru</h2>
+              {beritaList.length === 0 ? (
+                <p className="text-xs font-mono text-[var(--muted)] py-8 text-center">Belum ada catatan tersimpan di database.</p>
+              ) : (
+                <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+                  {beritaList.map(b => (
+                    <div key={b.id} className="p-4 bg-[var(--paper)] border border-[var(--line)] rounded-[var(--radius)] flex items-start justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span className="text-[10px] font-mono px-2 py-0.5 bg-[var(--blue)] text-white rounded uppercase font-bold">{b.kategori}</span>
+                          <span className="text-[10px] font-mono text-[var(--muted)]">📅 {b.tanggal?.slice(0, 10)}</span>
+                        </div>
+                        <h3 className="font-serif font-bold text-base text-[var(--ink)]">{b.judul}</h3>
+                        <p className="text-xs text-[var(--muted)] mt-1 line-clamp-2">{b.ringkasan}</p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          onClick={() => startEditBerita(b)}
+                          className="px-3 py-1.5 bg-[var(--blue)]/10 text-[var(--blue)] hover:bg-[var(--blue)] hover:text-white rounded text-[10px] font-mono font-semibold transition cursor-pointer"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => handleDeleteBerita(b.id)}
+                          className="px-3 py-1.5 bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white rounded text-[10px] font-mono font-semibold transition cursor-pointer"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
