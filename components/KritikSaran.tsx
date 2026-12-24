@@ -94,7 +94,7 @@ export function KritikSaran() {
         <div className="lg:col-span-5 bg-[var(--surface)] border border-[var(--border)] p-6 md:p-8 rounded-xl shadow-sm">
           <h3 className="text-xl font-bold mb-2">Sampaikan Suaramu</h3>
           <p className="text-sm text-[var(--muted)] mb-6">
-            Kritik, masukan, atau saran membangun untuk BEM yang lebih baik.<br />
+            Kritik, masukan, atau saran membangun untuk BEM yang lebih baik.<br /><br />
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
