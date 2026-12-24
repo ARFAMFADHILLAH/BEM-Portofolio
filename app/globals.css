@@ -776,6 +776,7 @@ p {
 }
 
 .kontak-title {
+  margin-bottom: 2rem;
   position: relative;
   display: inline-block;
   font-family: var(--font-display);
@@ -1267,6 +1268,7 @@ p {
     padding-top: 3rem;
   }
   .kontak-title {
+  margin-bottom: 2rem;
     font-size: clamp(2rem, 9vw, 2.7rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
