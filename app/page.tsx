@@ -6,6 +6,7 @@ import { Pengurus } from "@/components/Pengurus"
 import { ProgramKerja } from "@/components/ProgramKerja"
 import { Departemen } from "@/components/Departemen"
 import { Berita } from "@/components/Berita"
+import { KritikSaran } from "@/components/KritikSaran"
 import { KontakFooter } from "@/components/KontakFooter"
 import { FadeIn } from "@/components/SmoothScroll"
 
@@ -32,6 +33,9 @@ export default function Home() {
         </FadeIn>
         <FadeIn>
           <Berita />
+        </FadeIn>
+        <FadeIn>
+          <KritikSaran />
         </FadeIn>
       </main>
       <KontakFooter />
