@@ -6,15 +6,17 @@ export function KontakFooter() {
     <footer className="kontak" id="kontak">
       <div className="kontak-top">
         <p className="kontak-kicker">Kolaborasi &amp; Aspirasi</p>
-        <h2 className="kontak-title">
-          Mari bicara,
-          <br />
-          pintunya <span className="kontak-em">terbuka.</span>
-          <SketchUnderline color="#FFC528" />
-        </h2>
-        <a className="kontak-mail" href={`mailto:${site.email}`}>
-          {site.email} <ArrowRight />
-        </a>
+        <div className="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-6">
+          <h2 className="kontak-title">
+            Mari bicara,
+            <br />
+            pintunya <span className="kontak-em">terbuka.</span>
+            <SketchUnderline color="#FFC528" />
+          </h2>
+          <a className="kontak-mail" href={`mailto:${site.email}`}>
+            {site.email} <ArrowRight />
+          </a>
+        </div>
       </div>
 
       <div className="kontak-bottom">
