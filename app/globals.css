@@ -791,6 +791,7 @@ p {
 }
 
 .kontak-mail {
+  margin-right: 1.5rem;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -1271,6 +1272,7 @@ p {
     letter-spacing: -0.02em;
   }
   .kontak-mail {
+  margin-right: 1.5rem;
     max-width: 100%;
     overflow-wrap: anywhere;
     font-size: clamp(1rem, 5vw, 1.25rem);
